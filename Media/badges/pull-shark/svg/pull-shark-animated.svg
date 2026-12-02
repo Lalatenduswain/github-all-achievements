@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="pullSharkSvg" class="is-chewing w-full h-full overflow-visible" viewBox="0 0 500 500" width="500" height="500" xmlns="http://www.w3.org/2000/svg"><style>
+                    svg { --anim-speed: 1.2; --chomp-duration: calc(1.35s / var(--anim-speed)); --float-duration: calc(3.6s / var(--anim-speed)); }
+                    @keyframes raySway { 0%, 100% { transform: rotate(-3deg) scaleY(1); opacity: 0.35; } 50% { transform: rotate(4deg) scaleY(1.06); opacity: 0.55; } }
+                    .light-rays { transform-origin: 250px -20px; animation: raySway calc(7s / var(--anim-speed)) ease-in-out infinite; }
+                    @keyframes bubbleRise { 0% { transform: translateY(40px) scale(0.7); opacity: 0; } 25% { opacity: 0.65; } 80% { opacity: 0.45; } 100% { transform: translateY(-230px) scale(1.1); opacity: 0; } }
+                    .bubble { animation: bubbleRise calc(5.5s / var(--anim-speed)) ease-in-out infinite; }
+                    .bubble-1 { animation-delay: 0s; } .bubble-2 { animation-delay: 1.4s; } .bubble-3 { animation-delay: 2.7s; }
+                    .bubble-4 { animation-delay: 0.8s; } .bubble-5 { animation-delay: 3.5s; } .bubble-6 { animation-delay: 2.1s; }
+                    @keyframes sharkBob { 0%, 100% { transform: translateY(0px) rotate(0deg); } 35% { transform: translateY(-6px) rotate(-1.2deg); } 70% { transform: translateY(3px) rotate(1deg); } }
+                    .shark-master { transform-origin: 250px 250px; animation: sharkBob var(--float-duration) ease-in-out infinite; }
+                    @keyframes dorsalFlex { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(2.5deg); } }
+                    .dorsal-fin { transform-origin: 250px 140px; animation: dorsalFlex var(--float-duration) ease-in-out infinite; }
+                    @keyframes finLeftPaddle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(6deg); } }
+                    @keyframes finRightPaddle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+                    .fin-left { transform-origin: 175px 265px; animation: finLeftPaddle calc(2.2s / var(--anim-speed)) ease-in-out infinite; }
+                    .fin-right { transform-origin: 325px 265px; animation: finRightPaddle calc(2.2s / var(--anim-speed)) ease-in-out infinite; }
+                    @keyframes headChomp { 0%, 100% { transform: translateY(0px); } 22% { transform: translateY(-7px); } 38% { transform: translateY(5px); } 52% { transform: translateY(1px); } 68% { transform: translateY(4px); } 84% { transform: translateY(0px); } }
+                    @keyframes jawChomp { 0%, 100% { transform: translateY(0px); } 22% { transform: translateY(11px); } 38% { transform: translateY(-5px); } 52% { transform: translateY(2px); } 68% { transform: translateY(-3px); } 84% { transform: translateY(0px); } }
+                    @keyframes paperChew { 0%, 100% { transform: translateY(0px) rotate(0deg); } 22% { transform: translateY(4px) rotate(-2.5deg); } 38% { transform: translateY(-7px) rotate(3deg); } 52% { transform: translateY(-2px) rotate(-2deg); } 68% { transform: translateY(-5px) rotate(2.5deg); } }
+                    @keyframes scrapDriftLeft { 0%, 35% { transform: translate(0, 0) rotate(0deg); opacity: 0; } 42% { opacity: 1; } 100% { transform: translate(-26px, 28px) rotate(-55deg); opacity: 0; } }
+                    @keyframes scrapDriftRight { 0%, 35% { transform: translate(0, 0) rotate(0deg); opacity: 0; } 42% { opacity: 1; } 100% { transform: translate(28px, 24px) rotate(65deg); opacity: 0; } }
+                    @keyframes scrapDriftBottom { 0%, 35% { transform: translate(0, 0) rotate(0deg); opacity: 0; } 42% { opacity: 1; } 100% { transform: translate(4px, 34px) rotate(32deg); opacity: 0; } }
+                    .shark-upper-head { transform-origin: 250px 235px; animation: headChomp var(--chomp-duration) ease-in-out infinite; }
+                    .shark-lower-jaw { transform-origin: 250px 255px; animation: jawChomp var(--chomp-duration) ease-in-out infinite; }
+                    .pr-paper { transform-origin: 250px 252px; animation: paperChew var(--chomp-duration) ease-in-out infinite; }
+                    .ambient-scrap-1 { transform-box: fill-box; transform-origin: center; animation: scrapDriftLeft var(--chomp-duration) ease-out infinite; }
+                    .ambient-scrap-2 { transform-box: fill-box; transform-origin: center; animation: scrapDriftRight var(--chomp-duration) ease-out infinite; }
+                    .ambient-scrap-3 { transform-box: fill-box; transform-origin: center; animation: scrapDriftBottom var(--chomp-duration) ease-out infinite; }
+                </style>
+                <defs>
+                    <!-- Circular Clip Path for Underwater Scene -->
+                    <clipPath id="badgeClip">
+                        <circle cx="250" cy="250" r="208"/>
+                    </clipPath>
+
+                    <!-- Royal Blue Ocean Radial Backdrop -->
+                    <radialGradient id="oceanBgGrad" cx="50%" cy="32%" r="72%" fx="50%" fy="25%">
+                        <stop offset="0%" stop-color="#3b82f6"/>
+                        <stop offset="42%" stop-color="#2563eb"/>
+                        <stop offset="78%" stop-color="#1d4ed8"/>
+                        <stop offset="100%" stop-color="#15379c"/>
+                    </radialGradient>
+
+                    <!-- Deep Ocean Vignette Rim -->
+                    <radialGradient id="oceanVignette" cx="50%" cy="50%" r="52%">
+                        <stop offset="72%" stop-color="#0f256e" stop-opacity="0"/>
+                        <stop offset="100%" stop-color="#0a1952" stop-opacity="0.55"/>
+                    </radialGradient>
+
+                    <!-- Underwater Sunbeams / Light Rays -->
+                    <linearGradient id="rayGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.48"/>
+                        <stop offset="65%" stop-color="#60a5fa" stop-opacity="0.14"/>
+                        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                    </linearGradient>
+
+                    <!-- Soft Bokeh Bubble Glow -->
+                    <radialGradient id="bokehGrad" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+                        <stop offset="55%" stop-color="#93c5fd" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <!-- Shark 3D Upper Body Gradient -->
+                    <radialGradient id="sharkBodyGrad" cx="46%" cy="34%" r="62%" fx="44%" fy="28%">
+                        <stop offset="0%" stop-color="#bae6fd"/>
+                        <stop offset="32%" stop-color="#7dd3fc"/>
+                        <stop offset="68%" stop-color="#38bdf8"/>
+                        <stop offset="92%" stop-color="#1d6fd8"/>
+                        <stop offset="100%" stop-color="#164ea8"/>
+                    </radialGradient>
+
+                    <!-- Shark Forehead / Crown Specular Highlight -->
+                    <radialGradient id="sharkCrownHighlight" cx="50%" cy="22%" r="48%">
+                        <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.85"/>
+                        <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.25"/>
+                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <!-- Shark Belly / Lower Snout White-Cream 3D Shading -->
+                    <radialGradient id="sharkBellyGrad" cx="50%" cy="45%" r="56%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="58%" stop-color="#f0f9ff"/>
+                        <stop offset="85%" stop-color="#bae6fd"/>
+                        <stop offset="100%" stop-color="#7dd3fc"/>
+                    </radialGradient>
+
+                    <!-- Shark Dorsal Fin 3D Gradient -->
+                    <linearGradient id="dorsalGrad" x1="25%" y1="0%" x2="85%" y2="100%">
+                        <stop offset="0%" stop-color="#e0f2fe"/>
+                        <stop offset="45%" stop-color="#7dd3fc"/>
+                        <stop offset="100%" stop-color="#2563eb"/>
+                    </linearGradient>
+
+                    <!-- Shark Pectoral Fins 3D Gradient -->
+                    <linearGradient id="pectoralLeftGrad" x1="80%" y1="15%" x2="10%" y2="95%">
+                        <stop offset="0%" stop-color="#60a5fa"/>
+                        <stop offset="55%" stop-color="#2b7be4"/>
+                        <stop offset="100%" stop-color="#1746a2"/>
+                    </linearGradient>
+                    <linearGradient id="pectoralRightGrad" x1="20%" y1="15%" x2="90%" y2="95%">
+                        <stop offset="0%" stop-color="#60a5fa"/>
+                        <stop offset="55%" stop-color="#2b7be4"/>
+                        <stop offset="100%" stop-color="#1746a2"/>
+                    </linearGradient>
+
+                    <!-- Mouth Interior Dark Cavity & Red Gum Rim -->
+                    <radialGradient id="mouthCavityGrad" cx="50%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#172554"/>
+                        <stop offset="68%" stop-color="#1e3a8a"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </radialGradient>
+
+                    <!-- Pull Request Paper Shading -->
+                    <linearGradient id="paperGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+                        <stop offset="0%" stop-color="#cbd5e1"/>
+                        <stop offset="18%" stop-color="#f8fafc"/>
+                        <stop offset="65%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#e2e8f0"/>
+                    </linearGradient>
+
+                    <!-- Soft Drop Shadow Filters -->
+                    <filter id="sharkShadow" x="-15%" y="-15%" width="130%" height="135%">
+                        <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0b1f66" flood-opacity="0.45"/>
+                    </filter>
+
+                    <filter id="paperShadow" x="-20%" y="-15%" width="140%" height="145%">
+                        <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f256e" flood-opacity="0.38"/>
+                    </filter>
+
+                    <filter id="outerRingGlow" x="-10%" y="-10%" width="120%" height="120%">
+                        <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#091642" flood-opacity="0.45"/>
+                    </filter>
+                </defs>
+
+                <!-- ================= CLIPPED UNDERWATER BADGE INTERIOR ================= -->
+                <g clip-path="url(#badgeClip)">
+                    <!-- 1. Royal Blue Ocean Background -->
+                    <rect x="30" y="30" width="440" height="440" fill="url(#oceanBgGrad)"/>
+
+                    <!-- 2. Underwater Light Rays -->
+                    <g class="light-rays">
+                        <polygon points="165,20 205,20 120,440 45,440" fill="url(#rayGrad)"/>
+                        <polygon points="230,20 278,20 265,440 185,440" fill="url(#rayGrad)"/>
+                        <polygon points="302,20 345,20 430,440 340,440" fill="url(#rayGrad)"/>
+                    </g>
+
+                    <!-- 3. Soft Underwater Bokeh & Floating Bubbles -->
+                    <g class="underwater-bubbles">
+                        <circle class="bubble bubble-1" cx="115" cy="310" r="14" fill="url(#bokehGrad)"/>
+                        <circle class="bubble bubble-2" cx="385" cy="240" r="18" fill="url(#bokehGrad)"/>
+                        <circle class="bubble bubble-3" cx="155" cy="210" r="9" fill="url(#bokehGrad)"/>
+                        <circle class="bubble bubble-4" cx="345" cy="350" r="12" fill="url(#bokehGrad)"/>
+                        <circle class="bubble bubble-5" cx="220" cy="135" r="8" fill="url(#bokehGrad)"/>
+                        <circle class="bubble bubble-6" cx="295" cy="155" r="10" fill="url(#bokehGrad)"/>
+                    </g>
+
+                    <!-- 4. SHARK CHARACTER ASSEMBLY -->
+                    <g class="shark-master" filter="url(#sharkShadow)">
+
+                        <!-- Dorsal Fin (Back Top) -->
+                        <g class="dorsal-fin">
+                            <path d="M 241 146 C 243 108, 247 82, 252 82 C 257 82, 261 112, 264 146 Z" fill="url(#dorsalGrad)"/>
+                            <!-- Subtle Rim Highlight on Dorsal Fin -->
+                            <path d="M 243 142 C 245 110, 248 86, 252 85 C 250 105, 248 125, 247 142 Z" fill="#ffffff" opacity="0.55"/>
+                        </g>
+
+                        <!-- Left & Right Pectoral Fins -->
+                        <g class="fin-left">
+                            <path d="M 162 248 C 142 272, 126 305, 118 332 C 117 336, 121 337, 125 333 C 142 315, 162 296, 182 286 Z" fill="url(#pectoralLeftGrad)"/>
+                            <path d="M 162 248 C 144 272, 129 302, 121 329 C 132 308, 148 282, 168 262 Z" fill="#93c5fd" opacity="0.45"/>
+                        </g>
+
+                        <g class="fin-right">
+                            <path d="M 338 248 C 358 272, 374 305, 382 332 C 383 336, 379 337, 375 333 C 358 315, 338 296, 318 286 Z" fill="url(#pectoralRightGrad)"/>
+                            <path d="M 338 248 C 356 272, 371 302, 379 329 C 368 308, 352 282, 332 262 Z" fill="#93c5fd" opacity="0.45"/>
+                        </g>
+
+                        <!-- Lower Torso / Belly Base -->
+                        <path d="M 168 245 C 170 295, 206 318, 250 318 C 294 318, 330 295, 332 245 Z" fill="url(#sharkBodyGrad)"/>
+
+                        <!-- ================= LOWER JAW & BOTTOM TEETH ================= -->
+                        <g class="shark-lower-jaw">
+                            <!-- Lower Chin / Belly Lip -->
+                            <path d="M 178 244 C 186 286, 214 304, 250 304 C 286 304, 314 286, 322 244 C 295 256, 205 256, 178 244 Z" fill="url(#sharkBellyGrad)"/>
+                            
+                            <!-- Red Gum Line (Lower Mouth Rim) -->
+                            <path d="M 183 242 C 193 278, 218 292, 250 292 C 282 292, 307 278, 317 242 C 292 252, 208 252, 183 242 Z" fill="#b91c1c"/>
+
+                            <!-- Dark Mouth Interior Cavity -->
+                            <path d="M 188 241 C 198 271, 221 284, 250 284 C 279 284, 302 271, 312 241 C 288 250, 212 250, 188 241 Z" fill="url(#mouthCavityGrad)"/>
+
+                            <!-- Lower Row of Sharp White Teeth -->
+                            <g fill="#f8fafc">
+                                <polygon points="203,263 211,252 218,267"/>
+                                <polygon points="222,272 231,257 239,274"/>
+                                <polygon points="242,275 250,259 258,275"/>
+                                <polygon points="261,274 269,257 278,272"/>
+                                <polygon points="282,267 289,252 297,263"/>
+                            </g>
+                        </g>
+
+                        <!-- ================= PULL REQUEST PAPER SHEET ================= -->
+                        <g class="pr-paper" filter="url(#paperShadow)">
+                            <!-- Main Curved Paper Body with Torn Bottom Edge -->
+                            <path d="M 208 250 &#10;                                     C 202 285, 188 320, 170 346 &#10;                                     L 186 353 L 198 349 L 214 358 L 228 354 L 241 364 L 254 356 L 270 361 &#10;                                     C 284 334, 294 298, 297 262 &#10;                                     C 282 258, 268 263, 256 254 &#10;                                     C 242 260, 224 252, 208 250 Z" fill="url(#paperGrad)"/>
+
+                            <!-- Top Bite Crease Shadow under Upper Teeth -->
+                            <path d="M 208 250 C 224 252, 242 260, 256 254 C 268 263, 282 258, 297 262 L 294 275 C 276 271, 232 268, 205 264 Z" fill="#94a3b8" opacity="0.35"/>
+
+                            <!-- Crisp Git Pull Request Vector Icon (Printed on Paper, slightly tilted with paper curve) -->
+                            <g transform="translate(242, 308) rotate(11) scale(0.92)" fill="none" stroke="#334155" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+                                <!-- Left Branch Line & Nodes -->
+                                <circle cx="-18" cy="-22" r="7.5" fill="#ffffff" stroke="#334155" stroke-width="6"/>
+                                <circle cx="-18" cy="22" r="7.5" fill="#ffffff" stroke="#334155" stroke-width="6"/>
+                                <line x1="-18" y1="-14" x2="-18" y2="14"/>
+
+                                <!-- Right Merge Branch & Arrow -->
+                                <circle cx="18" cy="22" r="7.5" fill="#ffffff" stroke="#334155" stroke-width="6"/>
+                                <path d="M 18 14 L 18 -8 C 18 -17, 12 -22, 3 -22 L -2 -22"/>
+                                <polyline points="5,-30 -4,-22 5,-14"/>
+                            </g>
+                        </g>
+
+                        <!-- ================= SHARK UPPER HEAD & UPPER TEETH ================= -->
+                        <g class="shark-upper-head">
+                            <!-- Main Rounded Dome Head -->
+                            <path d="M 152 248 &#10;                                     C 148 182, 192 136, 250 136 &#10;                                     C 308 136, 352 182, 348 248 &#10;                                     C 332 238, 300 236, 250 236 &#10;                                     C 200 236, 168 238, 152 248 Z" fill="url(#sharkBodyGrad)"/>
+
+                            <!-- Forehead 3D Soft Glow Highlight -->
+                            <ellipse cx="250" cy="182" rx="76" ry="42" fill="url(#sharkCrownHighlight)"/>
+
+                            <!-- Pale White-Blue Snout / Cheeks Blending -->
+                            <path d="M 164 238 &#10;                                     C 172 204, 206 192, 250 192 &#10;                                     C 294 192, 328 204, 336 238 &#10;                                     C 312 247, 282 250, 250 250 &#10;                                     C 218 250, 188 247, 164 238 Z" fill="url(#sharkBellyGrad)" opacity="0.92"/>
+
+                            <!-- Upper Mouth Gum Accent & Dark Cavern Top -->
+                            <path d="M 183 241 C 206 252, 294 252, 317 241 C 296 233, 204 233, 183 241 Z" fill="#172554"/>
+                            <path d="M 182 240 C 206 247, 294 247, 318 240" fill="none" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/>
+
+                            <!-- Upper Row of Sharp Triangular Shark Teeth (Biting OVER the Paper!) -->
+                            <g fill="#ffffff">
+                                <!-- Far Left Tooth -->
+                                <polygon points="189,240 197,257 206,242" fill="#e2e8f0"/>
+                                <!-- Mid-Left Tooth -->
+                                <polygon points="207,242 217,263 228,244"/>
+                                <!-- Center-Left Fang -->
+                                <polygon points="229,244 240,268 250,245"/>
+                                <!-- Center-Right Fang -->
+                                <polygon points="250,245 261,268 272,244"/>
+                                <!-- Mid-Right Tooth -->
+                                <polygon points="272,244 283,263 293,242"/>
+                                <!-- Far Right Tooth -->
+                                <polygon points="294,242 303,257 311,240" fill="#e2e8f0"/>
+                            </g>
+
+                            <!-- Cute Nostrils -->
+                            <g fill="#1e3a8a" opacity="0.78">
+                                <ellipse cx="221" cy="212" rx="3.2" ry="5.2" transform="rotate(-14 221 212)"/>
+                                <ellipse cx="279" cy="212" rx="3.2" ry="5.2" transform="rotate(14 279 212)"/>
+                            </g>
+
+                            <!-- Left Expressive Cartoon Eye -->
+                            <g class="shark-eye-group">
+                                <ellipse cx="194" cy="193" rx="10.5" ry="13.5" fill="#1e293b"/>
+                                <ellipse cx="194" cy="193" rx="9" ry="12" fill="#312e81"/>
+                                <!-- Primary Specular Sparkle -->
+                                <ellipse cx="191.5" cy="188.5" rx="3.8" ry="4.8" fill="#ffffff"/>
+                                <!-- Secondary Rim Reflection -->
+                                <circle cx="197.5" cy="198" r="1.8" fill="#93c5fd" opacity="0.85"/>
+                            </g>
+
+                            <!-- Right Expressive Cartoon Eye -->
+                            <g class="shark-eye-group">
+                                <ellipse cx="306" cy="193" rx="10.5" ry="13.5" fill="#1e293b"/>
+                                <ellipse cx="306" cy="193" rx="9" ry="12" fill="#312e81"/>
+                                <!-- Primary Specular Sparkle -->
+                                <ellipse cx="303.5" cy="188.5" rx="3.8" ry="4.8" fill="#ffffff"/>
+                                <!-- Secondary Rim Reflection -->
+                                <circle cx="309.5" cy="198" r="1.8" fill="#93c5fd" opacity="0.85"/>
+                            </g>
+                        </g>
+
+                        <!-- ================= FLYING TORN PAPER SCRAPS ================= -->
+                        <!-- Ambient Loop Scraps -->
+                        <g class="ambient-scraps" fill="#f8fafc" opacity="0.92">
+                            <polygon class="ambient-scrap-1" points="164,378 182,374 196,385 178,392 172,385"/>
+                            <polygon class="ambient-scrap-2" points="314,356 336,352 325,363 321,375 315,364"/>
+                            <polygon class="ambient-scrap-3" points="258,392 275,388 289,378 288,395 272,401"/>
+                        </g>
+
+                        <!-- Dynamic JS Particle Layer for Interactive Click Bursts -->
+                        <g id="burstParticlesLayer"/>
+                    </g>
+
+                    <!-- 5. Subtle Inner Ocean Rim Shading -->
+                    <circle cx="250" cy="250" r="208" fill="url(#oceanVignette)" pointer-events="none"/>
+                </g>
+
+                <!-- ================= OUTER CRISP WHITE BADGE RING ================= -->
+                <circle cx="250" cy="250" r="212" fill="none" stroke="#ffffff" stroke-width="18" filter="url(#outerRingGlow)"/>
+                <!-- Subtle Inner Glass Bevel Highlight -->
+                <circle cx="250" cy="250" r="203" fill="none" stroke="#93c5fd" stroke-width="1.5" opacity="0.45"/>
+            </svg>
